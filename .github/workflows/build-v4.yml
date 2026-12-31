@@ -16,7 +16,12 @@ jobs:
         run: |
           unzip -o UzSuperCarLauncher-v4-Part1.zip
           unzip -o UzSuperCarLauncher-v4-Part2.zip
-
+      - name: Иккала қисмни очиш
+        run: |
+          unzip -o UzSuperCarLauncher-v4-Part1.zip
+          unzip -o UzSuperCarLauncher-v4-Part2.zip
+          unzip -o UzSuperCarLauncher-v5-Patch.zip
+          
       - name: Java 17 ўрнатиш
         uses: actions/setup-java@v4
         with:
