@@ -1,0 +1,38 @@
+name: Build ProMax v4 APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Файлларни олиш
+        uses: actions/checkout@v4
+
+      - name: Иккала қисмни очиш
+        run: |
+          unzip -o UzSuperCarLauncher-v4-Part1.zip
+          unzip -o UzSuperCarLauncher-v4-Part2.zip
+
+      - name: Java 17 ўрнатиш
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle ўрнатиш
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      - name: APK ни йиғиш
+        run: gradle assembleDebug
+
+      - name: Тайёр APK ни сақлаш
+        uses: actions/upload-artifact@v4
+        with:
+          name: UzSuperCarLauncher-v4-ProMax-APK
+          path: app/build/outputs/apk/debug/*.apk
